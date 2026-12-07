@@ -20,6 +20,47 @@
 .selectionFilters{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:end}.selectionFilters .bulkField{flex:1 1 150px;max-width:260px}.selectionActions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.selectionFilters input:disabled{background:#e5e9ee;color:#52606d}
 .notApplicable{background:#f1f3f5!important;color:#52606d;text-align:center;font-weight:700}
 .reportDownload{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.reportDownload[hidden]{display:none}.reportDownload a{display:inline-block;background:var(--navy);color:#fff;padding:9px 13px;text-decoration:none;font-weight:700;cursor:pointer}
+.printReport,.printSummaryIdentity,.printToolbar{display:none}
+.printBrand{background:#193b5c;color:#fff;padding:7pt 10pt;margin-bottom:10pt;font-size:10pt;line-height:1.45;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.printBrand strong,.printBrand b{display:block}
+.printMetadata{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8pt 14pt;margin:0 0 6pt}
+.printMetadata label{display:block;font-size:7.5pt;font-weight:bold;text-transform:uppercase;color:#52606d;margin-bottom:3pt}
+.printMetadata span{display:block;font-size:10pt;overflow-wrap:anywhere}
+.printAdditional{font-size:7.5pt;color:#52606d;margin:0 0 7pt;overflow-wrap:anywhere}
+.printTable{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:9pt;font-variant-numeric:tabular-nums}
+.printTable th{background:#193b5c;color:#fff;border:1px solid #193b5c;text-transform:none;font-size:8pt;padding:5pt 2pt;line-height:1.15;min-width:0!important;width:auto!important}
+.printTable .printIdentity th{background:white;color:#52606d;text-align:left;font-size:7.5pt;font-weight:normal;border:0;padding:3pt 0 6pt;overflow-wrap:anywhere}
+.printTable td{height:17pt;min-width:0!important;width:auto!important;border:.4pt solid #aab8c4;padding:2pt 4pt;line-height:1.2;vertical-align:middle;white-space:normal;overflow-wrap:anywhere;font-size:9pt;background:white!important;color:#172433}
+.printTable .printShaded td{background:#eef3f7!important}
+.printTable .printFeatureNumber{text-align:center;font-weight:bold}
+.printTable .printFeatureName{text-align:left}.printFeatureName strong{display:block;font-size:9pt;line-height:1.25}.printFeatureName small{display:block;color:#52606d;font-size:7.5pt;margin-top:4pt}
+.printTable .printMeasurement{text-align:left}.printTable .printNumeric,.printTable .printTolerance{text-align:right;white-space:nowrap;overflow-wrap:normal}
+.printTable .printTolerance{font-size:8.5pt}
+.printTable .printResult{text-align:center;font-weight:bold}.printTable .printPass{color:#08783b}.printTable .printFail{color:#b51e23;background:#fde9e9!important}
+.printTable .printFeatureGroup{break-inside:avoid;page-break-inside:avoid}.printTable .printFeatureGroup tr:first-child td{border-top:1pt solid #8397a8}
+.printTable thead{display:table-header-group}.printTable tr{break-inside:avoid}
+body.printPreview{background:#e9eef3}.printPreview .app{width:8.5in;max-width:100%;margin:14px auto;padding:24pt;background:white}
+.printPreview .reportHeader,.printPreview .blueRule,.printPreview .sheet>.panel,.printPreview .requirement,.printPreview .bulkPanel,.printPreview #output,.printPreview .summary,.printPreview .reportFooter{display:none!important}
+.printPreview .printReport,.printPreview .printSummaryIdentity{display:block}.printPreview .printToolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.printPreview .finalInspection{margin-top:24pt;padding:0;border-top:1px solid #aab8c4;padding-top:20pt}
+@media print{
+ @page{size:Letter portrait;margin:24pt 24pt 32pt;@bottom-left{content:"CMM Inspection Report | Inches";font-family:Arial;font-size:7.5pt;color:#52606d}@bottom-right{content:"Page " counter(page) " of " counter(pages);font-family:Arial;font-size:7.5pt;color:#52606d}}
+ body,.app,.printPreview .app{background:#fff!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important}
+ .sheet{min-height:0!important;box-shadow:none!important}
+ .reportHeader,.blueRule,.sheet>.panel,.requirement,.bulkPanel,#output,.summary,.reportFooter,.printToolbar{display:none!important}
+ .printReport,.printSummaryIdentity{display:block!important}
+ .printReport *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .finalInspection,.printPreview .finalInspection{height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;break-before:page!important;break-inside:auto!important;display:block!important}
+ .printSummaryIdentity{font-size:8pt;color:#52606d;margin:0 0 10pt;overflow-wrap:anywhere}
+ .finalBanner{border:0!important;border-radius:0!important;background:#193b5c!important;color:#fff!important;padding:8pt 10pt!important;margin:0 0 8pt!important}
+ .finalBanner h2{color:#fff!important;font-size:11pt!important;margin:0 0 4pt!important}.finalBanner p{font-size:8pt!important;line-height:1.25!important}
+ .finalSubhead,.dispositionLabel{background:#eef3f7!important;color:#193b5c!important;font-size:9pt!important;padding:6pt 7pt;margin:12pt 0 8pt!important}
+ .finalGrid{gap:8pt 12pt!important}.finalGrid.equipment{grid-template-columns:repeat(4,minmax(0,1fr))!important}.finalGrid.totals{grid-template-columns:repeat(4,minmax(0,1fr))!important}.finalGrid.cert,.finalGrid.customerReview{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .finalInspection .field label{font-size:7.5pt!important}.finalInspection .field input{font-size:10pt!important;padding:2pt 0!important;min-height:20pt!important}
+ .finalInspection .notesMoved textarea{min-height:85pt!important;max-height:none!important;height:auto!important;overflow:visible!important}
+ .certBlock{margin-top:12pt!important;break-inside:avoid}.finalGrid,.dispositions{break-inside:avoid}
+}
+
 </style>
 </head>
 <body><div class="app"><div class="sheet">
@@ -47,7 +88,7 @@
 <div class="panel importPanel">
   <div class="import">
     <div><div id="drop" class="drop"><b>Drop CMM inspection .txt file here</b><br><small>or click to select a file</small></div><input id="fileInput" type="file" accept=".txt,text/plain"></div>
-    <div class="buttons"><button id="analyze">Analyze Report</button><button class="secondary" id="sample">Load Sample</button><button class="secondary" id="saveReport">Save Report</button><button class="secondary" id="loadReport">Load Saved Report</button><input id="savedReportInput" type="file" accept=".json,.cmmreport,application/json"><button class="secondary" id="clear">Clear</button><button id="print">Print / Save as PDF</button></div>
+    <div class="buttons"><button id="analyze">Analyze Report</button><button class="secondary" id="sample">Load Sample</button><button class="secondary" id="saveReport">Save Report</button><button class="secondary" id="loadReport">Load Saved Report</button><input id="savedReportInput" type="file" accept=".json,.cmmreport,application/json"><button class="secondary" id="clear">Clear</button><button class="secondary" id="previewReport">Preview print layout</button><button id="print">Print / Save as PDF</button></div>
   </div>
   <div class="rawPanel"><textarea id="raw" placeholder="CMM report text"></textarea></div><div id="error" class="error"></div>
   <p class="note" id="reportStatus" role="status" aria-live="polite"></p>
@@ -66,8 +107,8 @@
 <p class="note" id="selectionMatchStatus" role="status" aria-live="polite"></p>
 <p class="note">Filters combine: feature type AND measurement AND nominal. “Select matching rows” replaces the current selection; “Add matches” keeps it. Nominal matching uses current values to 6 decimal places. All rows remain visible and are included when printing.</p>
 <button class="secondary" id="clearSelection">Clear Selection</button><p class="note" id="selectionStatus" role="status" aria-live="polite">0 rows selected</p><p class="note">Select measurement rows, then use the controls at the top of an editable column. Apply changes one column at a time. Feature Name and Position Display apply to the whole feature. For tolerance values, the first field is symmetric tolerance, lower limit, or minus tolerance; the second is upper limit or plus tolerance. Choose N/A as the tolerance type when no tolerance applies; these rows are excluded from pass/fail totals. Imported measurements and calculated results are read-only.</p></div>
-<div id="output"></div>
-<div class="finalInspection" id="finalInspection">
+<div id="output"></div><div class="printToolbar"><button id="printPreviewButton">Print / Save as PDF</button><button id="returnToEditor" class="secondary">Return to editor</button></div><div id="printReport" class="printReport"></div>
+<div class="finalInspection" id="finalInspection"><div class="printSummaryIdentity" id="printSummaryIdentity"></div>
   <div class="finalBanner">
     <h2>Final Inspection Summary</h2>
     <p>Complete after all measurements and dispositions have been entered. Record any failed feature in the notes and NCR fields.</p>
@@ -118,10 +159,50 @@
 
 
 <script>
+function printCellText(cell){
+ const clone=cell.cloneNode(true);
+ clone.querySelectorAll('input,textarea,select').forEach(input=>input.replaceWith(document.createTextNode(input.tagName==='SELECT'?(input.selectedOptions[0]?.textContent||''):input.value)));
+ return clone.textContent.replace(/\s+/g,' ').trim()||'—';
+}
+function preparePrintReport(){
+ updateInspectionTotals();
+ const value=id=>$(id)?.value.trim()||'—';
+ const groups=new Map();
+ document.querySelectorAll('#output .featureSelect').forEach(input=>{
+  if(!groups.has(input.dataset.no))groups.set(input.dataset.no,[]);
+  groups.get(input.dataset.no).push(input.closest('tr'));
+ });
+ const title=value('partNumber')!=='—'?value('partNumber'):value('partName');
+ const identity=`Part / description: ${title} | Rev ${value('drawingRev')} | Job ${value('jobNumber')} | ${value('inspectionDate')}`;
+ const fields=[['Customer',value('customer')],['Part / description',title],['Drawing revision',value('drawingRev')],['Job / work order',value('jobNumber')],['Inspector',value('inspectorName')],['Inspection date',value('inspectionDate')],['Machine',value('machine')],['Part count / total',`${value('currentPartCount')} / ${value('totalQtyToManufacture')}`],['Units','Inches']];
+ let body='',groupIndex=0;
+ for(const [no,rows] of groups){
+  const f=features.find(f=>f.no===no),span=rows.length;
+  const sameX=rows.every(r=>printCellText(r.cells[6])===printCellText(rows[0].cells[6]));
+  const sameY=rows.every(r=>printCellText(r.cells[7])===printCellText(rows[0].cells[7]));
+  body+=`<tbody class="printFeatureGroup ${groupIndex++%2?'printShaded':''}">`;
+  rows.forEach((r,i)=>{
+   body+='<tr>';
+   if(i===0)body+=`<td rowspan="${span}" class="printFeatureNumber">${esc(no)}</td><td rowspan="${span}" class="printFeatureName"><strong>${esc(f?.userName||'—')}</strong><small>${esc(f?.type||'—')}</small></td>`;
+   body+=`<td class="printMeasurement">${esc(printCellText(r.cells[4]))}</td>`;
+   for(const [idx,same] of [[6,sameX],[7,sameY]])if(!same||i===0)body+=`<td${same?` rowspan="${span}"`:''} class="printNumeric">${esc(printCellText(r.cells[idx]))}</td>`;
+   for(const idx of [8,9,10])body+=`<td class="printNumeric">${esc(printCellText(r.cells[idx]))}</td>`;
+   const mode=ensureTolState(no,r.querySelector('.featureSelect').dataset.key).mode;
+   const result=printCellText(r.cells[12]);
+   body+=`<td class="printTolerance" title="${esc(mode)}">${esc(printCellText(r.cells[11]))}</td><td class="printResult ${result==='PASS'?'printPass':result==='FAIL'||result==='INVALID'?'printFail':''}">${esc(result)}</td></tr>`;
+  });body+='</tbody>';
+ }
+ const widths=[24,98,68,47,47,48,48,48,88,48];
+ $('printReport').innerHTML=`<div class="printBrand"><strong>RAPID WATERJET DESIGN</strong><b>IN PROCESS INSPECTION REPORT</b></div><div class="printMetadata">${fields.map(([label,v])=>`<div><label>${esc(label)}</label><span>${esc(v)}</span></div>`).join('')}</div><p class="printAdditional">Part number: ${esc(value('partNumber'))} &nbsp; | &nbsp; Customer PO: ${esc(value('customerPO'))}${value('partName')!==title?` &nbsp; | &nbsp; Description: ${esc(value('partName'))}`:''}</p><table class="printTable"><colgroup>${widths.map(w=>`<col style="width:${w/564*100}%">`).join('')}</colgroup><thead><tr class="printIdentity"><th colspan="10">${esc(identity)}</th></tr><tr>${['No.','Feature / type','Measurement','X location','Y location','Nominal','Actual','Deviation','Tolerance','Result'].map(h=>`<th>${h}</th>`).join('')}</tr></thead>${body}</table>`;
+ $('printSummaryIdentity').textContent=identity;
+}
+function previewPrintReport(){preparePrintReport();document.body.classList.add('printPreview');window.scrollTo(0,0)}
+window.addEventListener('beforeprint',preparePrintReport);
+
 function generateReportPdf() {
  const status=$('reportStatus');
  if(!document.querySelector('#output tbody tr')){status.textContent='Load and analyze a CMM report before printing.';return}
- updateInspectionTotals();
+ preparePrintReport();
  const url='https://cmm-report-generator.brandon-copp-2738.chatgpt.site/#print-report='+encodeURIComponent(JSON.stringify(serializeReport()));
  const link=$('openPrintReport');link.href=url;$('reportDownload').hidden=false;
  status.textContent='Choose Save as PDF in the print dialog. The PDF uses the same layout as the printed report. If the dialog does not open here, use Open print-ready report.';
@@ -360,7 +441,7 @@ function loadSavedReportData(data){
 async function loadSavedReportFile(file){
   let text=await file.text(),data;try{data=JSON.parse(text)}catch(e){throw new Error('The selected file is not a valid saved CMM report.')}loadSavedReportData(data);
 }
-$('inspectorName').addEventListener('input',()=>{if(!$('certInspectorName').dataset.edited)$('certInspectorName').value=$('inspectorName').value});$('certInspectorName').addEventListener('input',()=>{$('certInspectorName').dataset.edited='1'});$('drop').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let f=e.target.files[0];if(f){$('raw').value=await f.text();analyze()}};['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag')}));['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>$('drop').classList.remove('drag')));$('drop').addEventListener('drop',async e=>{e.preventDefault();let f=e.dataTransfer.files[0];if(f){$('raw').value=await f.text();analyze()}});$('analyze').onclick=analyze;$('sample').onclick=()=>{$('raw').value=sample;analyze()};$('saveReport').onclick=saveReportFile;$('loadReport').onclick=()=>$('savedReportInput').click();$('savedReportInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{await loadSavedReportFile(f)}catch(err){alert(err.message||'Unable to load saved report.')}finally{e.target.value=''}};$('clear').onclick=()=>{$('raw').value='';features=[];selectedFeatures.clear();selectedRows.clear();$('output').innerHTML='';updateInspectionTotals();updateRowSelection();refreshSelectionFilterTypes();updateSelectionMatches()};$('print').onclick=generateReportPdf;
+$('inspectorName').addEventListener('input',()=>{if(!$('certInspectorName').dataset.edited)$('certInspectorName').value=$('inspectorName').value});$('certInspectorName').addEventListener('input',()=>{$('certInspectorName').dataset.edited='1'});$('drop').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let f=e.target.files[0];if(f){$('raw').value=await f.text();analyze()}};['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag')}));['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>$('drop').classList.remove('drag')));$('drop').addEventListener('drop',async e=>{e.preventDefault();let f=e.dataTransfer.files[0];if(f){$('raw').value=await f.text();analyze()}});$('analyze').onclick=analyze;$('sample').onclick=()=>{$('raw').value=sample;analyze()};$('saveReport').onclick=saveReportFile;$('loadReport').onclick=()=>$('savedReportInput').click();$('savedReportInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{await loadSavedReportFile(f)}catch(err){alert(err.message||'Unable to load saved report.')}finally{e.target.value=''}};$('clear').onclick=()=>{$('raw').value='';features=[];selectedFeatures.clear();selectedRows.clear();$('output').innerHTML='';updateInspectionTotals();updateRowSelection();refreshSelectionFilterTypes();updateSelectionMatches()};$('previewReport').onclick=previewPrintReport;$('print').onclick=generateReportPdf;$('printPreviewButton').onclick=generateReportPdf;$('returnToEditor').onclick=()=>document.body.classList.remove('printPreview');
 const incomingReport=location.hash.match(/^#(print-report|report)=(.*)$/);
 if(incomingReport){
  try{
@@ -368,6 +449,7 @@ if(incomingReport){
   history.replaceState(null,'',location.pathname+location.search);
   $('reportStatus').textContent='Your report and edits are loaded. Choose Print / Save as PDF, then select Save as PDF in the print dialog.';
   if(incomingReport[1]==='print-report'&&window.self===window.top){
+   previewPrintReport();
    const requestPrint=()=>{try{window.print()}catch(error){/* The visible print button remains available. */}};
    if(document.readyState==='complete')requestPrint();else window.addEventListener('load',requestPrint,{once:true});
   }
