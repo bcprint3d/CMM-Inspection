@@ -9,6 +9,7 @@ function reportCellText(cell) {
   });
   return clone.textContent.replace(/\s+/g, ' ').trim().replace(/—/g, '-').replace(/−/g, '-');
 }
+let generatedReportUrl = null;
 function generateReportPdf() {
   const button = document.getElementById('print');
   const status = document.getElementById('reportStatus');
@@ -60,8 +61,17 @@ function generateReportPdf() {
       doc.text('All dimensions in inches',margin,775);doc.text(`Page ${page} of ${pages}`,588,775,{align:'right'});
     }
     const parts=['CMM_Report',safeFilePart(document.getElementById('partNumber').value),safeFilePart(document.getElementById('jobNumber').value),safeFilePart(document.getElementById('inspectionDate').value)].filter(Boolean);
-    doc.save(parts.join('_')+'.pdf');
-    status.textContent='PDF generated. Check your downloads.';
+    const filename=parts.join('_')+'.pdf';
+    const url=URL.createObjectURL(doc.output('blob'));
+    if(generatedReportUrl)URL.revokeObjectURL(generatedReportUrl);
+    generatedReportUrl=url;
+    const download=document.getElementById('downloadGeneratedPdf');
+    const open=document.getElementById('openGeneratedPdf');
+    download.href=url;download.download=filename;open.href=url;
+    document.getElementById('openReportInBrowser').href='https://cmm-report-generator.brandon-copp-2738.chatgpt.site/#report='+encodeURIComponent(JSON.stringify(serializeReport()));
+    document.getElementById('reportDownload').hidden=false;
+    status.textContent='PDF ready. Use Download PDF or Open PDF below. If ChatGPT blocks downloads, choose Open report in browser; your current report and edits will be carried over.';
+    doc.save(filename);
   } catch(error) {
     console.error('PDF generation failed',error);
     status.textContent=error.message || 'Unable to generate the PDF. Refresh the page and try again.';
